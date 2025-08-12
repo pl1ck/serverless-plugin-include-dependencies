@@ -2,6 +2,14 @@
 
 This is a Serverless plugin that should make your deployed functions smaller. It does this by excluding `node_modules` then individually adds each module file that your handler depends on.
 
+6.1.1
+
+Fix a bug when using package individually with service-level patterns.
+
+6.1.0 Supports 'handlerRoot' as per https://github.com/dougmoscrop/serverless-plugin-include-dependencies/pull/96
+
+6.0.0 requires Node 18.18 and newer to function. Updated dependencies, fixed small bugs introduced in 5.1.0 version.
+
 5.1.0 introduces support for detecting dependencies of files included via package.patterns
 
 This is useful if you are dynamically importing a directory.
@@ -71,6 +79,17 @@ When building a shared bundle for several functions, execution time can be reduc
 custom:
   includeDependencies:
     enableCaching: true
+```
+## Monorepo
+
+When building outputs to root directory in a monorepo for instance while using nest-cli, you end up with outputs in `root/dist/app-name`, 
+this is not how serverless-compose wants it. by default the `this.serverless.config.servicePath` will be the path of app you are building.
+Because of that this plugin will not find the handler, you can support this by adding the following
+
+```yaml
+custom:
+  includeDependencies:
+    handlerRoot: ../../
 ```
 
 ## New In 2.0 - Exclusion Support
